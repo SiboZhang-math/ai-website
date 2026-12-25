@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>咖啡的艺术</title>
+<meta name="claude:search" content="一个可交互的咖啡网页：左右拖动挑选六款咖啡，向下滚动，看它一步步做出来，最后得到配方卡。浅色极简风格，写实玻璃杯渲染，手写标注。Interactive coffee recipe site with a drag carousel and scroll-driven pour animation: iced latte, orange americano, affogato, matcha espresso, cappuccino, iced americano.">
+<meta name="description" content="六款咖啡，拖动挑选，滚动制作。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="页面导航"><a href="#collection" data-to="collection" class="on">系列</a><a href="#build" data-to="build">制作</a><a href="#recipe" data-to="recipe">配方</a></nav>
+
+<header id="collection" tabindex="0" aria-label="咖啡系列，可用左右方向键切换">
+  <h1>咖啡的艺术</h1>
+  <div id="reel"></div>
+  <span id="hint">左右拖动</span>
+  <div id="info" aria-live="polite">
+    <p class="kind"></p>
+    <h2></h2>
+    <p class="en" lang="en"></p>
+    <p class="taste"></p>
+    <a class="go" href="#build" data-to="build">向下滚动，开始制作 <i aria-hidden="true">↓</i></a>
+  </div>
+  <div id="ticks"><button id="prev" aria-label="上一杯">←</button><div id="marks"></div><button id="next" aria-label="下一杯">→</button></div>
+</header>
+
+<main id="build">
+  <div id="lane"><div id="stage">
+    <div id="rig"><canvas id="cv" role="img"></canvas><p id="note"><span></span><svg viewBox="0 0 60 26" aria-hidden="true"><path d="M2 7C18 3 36 7 55 18M46 19l10 0-4-9"/></svg></p></div>
+    <p id="load" role="status"></p>
+  </div></div>
+  <div id="steps"></div>
+  <div id="recipe"><article id="card"></article></div>
+</main>
+
+<section id="all">
+  <h2>一份浓缩，六种喝法</h2>
+  <p>每杯都从同一份双份浓缩开始：18 克粉，萃出 36 毫升，25 到 30 秒。彩条是倒进杯里的比例，不含冰块。</p>
+  <div id="grid"></div>
+</section>
+<footer><p>选一杯，慢慢做。</p><a href="#collection" data-to="collection">回到顶部 ↑</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
