@@ -71,7 +71,7 @@ function pick(i){
 const turn=n=>{goal=Math.round(goal)+n;hero.classList.add('moved')};
 const near=i=>{let k=mod(i-goal,N);if(k>N/2)k-=N;return k};
 function reelDraw(){
-  const w=innerWidth,small=w<=720,gap=small?w*.62:Math.min(w*.235,reel.offsetHeight*.66);
+  const w=innerWidth,small=w<=720,gap=small?w*.62:Math.min(w*.218,reel.offsetHeight*.61);
   cups.forEach((c,i)=>{let d=mod(i-pos+N/2,N)-N/2,a=Math.abs(d);
     c.style.transform=`translateX(calc(-50% + ${(d*gap*(1-.06*a)).toFixed(1)}px)) translateY(${(-a*1.5).toFixed(2)}%) scale(${(1-.13*Math.min(a,2.5)).toFixed(3)})`;
     c.style.opacity=!small&&d>1?clamp(1-(d-1.08)*2):clamp(3-a*1.15);c.style.zIndex=9-Math.round(a);c.style.visibility=a>2.6?'hidden':'';
